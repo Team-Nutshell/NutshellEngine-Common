@@ -13,6 +13,7 @@
 #include "../networking/ntshengn_networking_interface.h"
 #include "../scene_manager/ntshengn_scene_manager_interface.h"
 #include "../script/ntshengn_script_manager_interface.h"
+#include <optional>
 
 namespace NtshEngn {
 	
@@ -23,6 +24,30 @@ namespace NtshEngn {
 		virtual void destroy() = 0;
 
 	protected:
+		// Module Parameters
+		template <typename T>
+		void setParameter(ModuleInterface* module, const std::string& parameterName, T value) {
+			if (!module) {
+				return;
+			}
+
+			module->setParameter(parameterName, &value);
+		}
+
+		template <typename T>
+		std::optional<T> getParameter(ModuleInterface* module, const std::string& parameterName) {
+			if (!module) {
+				return std::nullopt;
+			}
+
+			void* parameter = module->getParameter(parameterName);
+			if (parameter) {
+				return *static_cast<T*>(module->getParameter(parameterName));
+			}
+
+			return std::nullopt;
+		}
+
 		// Command Line
 		const std::unordered_map<std::string, std::vector<std::string>>& getCommandLine() {
 			return commandLine->get();
