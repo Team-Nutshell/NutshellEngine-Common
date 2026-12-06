@@ -1253,6 +1253,10 @@ namespace NtshEngn {
 			return frameLimiter->getMaxFPS();
 		}
 
+		uint32_t getFPS() {
+			return frameLimiter->getFPS();
+		}
+
 		// Multithreading
 		void executeJob(const std::function<void()>& job) {
 			jobSystem->execute(job);
