@@ -9,7 +9,7 @@
 #include "../asset_manager/ntshengn_asset_manager_interface.h"
 #include "../job_system/ntshengn_job_system_interface.h"
 #include "../profiler/ntshengn_profiler_interface.h"
-#include "../frame_limiter/ntshengn_frame_limiter_interface.h"
+#include "../frame_manager/ntshengn_frame_manager_interface.h"
 #include "../networking/ntshengn_networking_interface.h"
 #include "../scene_manager/ntshengn_scene_manager_interface.h"
 #include "../script/ntshengn_script_manager_interface.h"
@@ -1244,17 +1244,17 @@ namespace NtshEngn {
 			return platformModule->isOverlayVisible();
 		}
 
-		// Frame Limiter
+		// Frame Manager
 		void setMaxFPS(uint32_t maxFPS) {
-			frameLimiter->setMaxFPS(maxFPS);
+			frameManager->setMaxFPS(maxFPS);
 		}
 
 		uint32_t getMaxFPS() {
-			return frameLimiter->getMaxFPS();
+			return frameManager->getMaxFPS();
 		}
 
 		uint32_t getFPS() {
-			return frameLimiter->getFPS();
+			return frameManager->getFPS();
 		}
 
 		// Multithreading
@@ -1335,7 +1335,7 @@ namespace NtshEngn {
 		void setCommandLine(CommandLineInterface* passCommandLine) { commandLine = passCommandLine; }
 		void setECS(ECSInterface* passECS) { ecs = passECS; }
 		void setAssetManager(AssetManagerInterface* passAssetManager) { assetManager = passAssetManager; }
-		void setFrameLimiter(FrameLimiterInterface* passFrameLimiter) { frameLimiter = passFrameLimiter; }
+		void setFrameManager(FrameManagerInterface* passFrameManager) { frameManager = passFrameManager; }
 		void setJobSystem(JobSystemInterface* passJobSystem) { jobSystem = passJobSystem; }
 		void setProfiler(ProfilerInterface* passProfiler) { profiler = passProfiler; }
 		void setNetworking(NetworkingInterface* passNetworking) { networking = passNetworking; }
@@ -1358,7 +1358,7 @@ namespace NtshEngn {
 
 		AssetManagerInterface* assetManager = nullptr;
 
-		FrameLimiterInterface* frameLimiter = nullptr;
+		FrameManagerInterface* frameManager = nullptr;
 
 		JobSystemInterface* jobSystem = nullptr;
 

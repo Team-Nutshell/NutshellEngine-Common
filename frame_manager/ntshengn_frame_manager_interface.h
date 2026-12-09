@@ -3,7 +3,7 @@
 
 namespace NtshEngn {
 
-	class FrameLimiterInterface {
+	class FrameManagerInterface {
 	public:
 		virtual void update(float dt) = 0;
 
