@@ -893,6 +893,22 @@ namespace NtshEngn {
 			return physicsModule->getConstantForces();
 		}
 
+		void setPhysicsUpdatesPerSecond(uint32_t physicsUpdatesPerSecond) {
+			if (!physicsModule) {
+				return;
+			}
+
+			physicsModule->setPhysicsUpdatesPerSecond(physicsUpdatesPerSecond);
+		}
+
+		uint32_t getPhysicsUpdatesPerSecond() {
+			if (!physicsModule) {
+				return 0;
+			}
+
+			return physicsModule->getPhysicsUpdatesPerSecond();
+		}
+
 		// Audio
 		SoundSourceID playSound(SoundID soundID, float gain = 1.0f, float pitch = 1.0f, bool looping = false, float startTime = 0.0f) {
 			if (!audioModule) {

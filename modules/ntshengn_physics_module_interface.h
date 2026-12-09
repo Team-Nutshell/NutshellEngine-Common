@@ -24,6 +24,11 @@ namespace NtshEngn {
 		virtual void setConstantForces(const Math::vec3& constantForces) = 0;
 		// Returns the constant forces
 		virtual Math::vec3 getConstantForces() = 0;
+
+		// Sets the number of physics updates per second
+		virtual void setPhysicsUpdatesPerSecond(uint32_t physicsUpdatesPerSecond) = 0;
+		// Returns the number of physics updates per second
+		virtual uint32_t getPhysicsUpdatesPerSecond() = 0;
 	};
 
 }
