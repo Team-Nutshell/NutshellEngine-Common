@@ -893,6 +893,14 @@ namespace NtshEngn {
 			return physicsModule->getConstantForces();
 		}
 
+		std::unordered_map<Entity, PhysicsRenderState> getPhysicsRenderStates() {
+			if (!physicsModule) {
+				return std::unordered_map<Entity, PhysicsRenderState>();
+			}
+
+			return physicsModule->getRenderStates();
+		}
+
 		void setPhysicsUpdatesPerSecond(uint32_t physicsUpdatesPerSecond) {
 			if (!physicsModule) {
 				return;
