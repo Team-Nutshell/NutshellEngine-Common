@@ -78,7 +78,7 @@ namespace NtshEngn {
 		// Sets the icon of the window with identifier windowID
 		virtual void setWindowIcon(WindowID windowID, const Image& image) = 0;
 
-		// Sets the clipboard
+		// Sets the clipboard with a string
 		virtual void setClipboardString(const std::string& string) = 0;
 		// Returns the string contained in the clipboard
 		virtual std::string getClipboardString() = 0;
